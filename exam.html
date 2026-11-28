@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MACAN EXAM · 300 вопросов</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Cormorant+Garamond:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap');
+:root{--bg:#05070f;--ink:#f4f7ff;--muted:#b9c4e2;--faint:#7f8bad;--gold:#ffc65c;--gold2:#ffe6ab;--cyan:#4de3ff;--violet:#b57bff;--red:#ff5d7d;--green:#5affa8;--line:rgba(160,180,255,.16);--glass:rgba(14,19,40,.78)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.8;background:var(--bg);color:var(--ink);min-height:100vh}
+.l-deep{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 600px at 15% -5%,rgba(77,227,255,.07),transparent 60%),radial-gradient(900px 700px at 90% 20%,rgba(181,123,255,.09),transparent 60%),linear-gradient(180deg,#05070f,#080b18)}
+.wrap{position:relative;z-index:10;max-width:880px;margin:0 auto;padding:0 18px 60px}
+header{text-align:center;padding:64px 16px 26px}
+h1{font-family:'Orbitron';font-size:clamp(26px,6vw,46px);letter-spacing:.06em;color:transparent;background:linear-gradient(100deg,#fff 15%,var(--gold2) 45%,var(--gold) 70%,var(--violet));-webkit-background-clip:text;background-clip:text}
+.sub{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.3em;color:var(--faint);margin-top:10px}
+.home-link{display:inline-block;margin-top:14px;font-family:'JetBrains Mono';font-size:11px;color:var(--cyan);text-decoration:none;border:1px solid rgba(77,227,255,.35);padding:8px 16px;border-radius:999px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px;margin:20px 0}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.dtab{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--muted);font-family:'JetBrains Mono';font-size:11.5px;cursor:pointer;transition:.2s}
+.dtab:hover{color:#fff}
+.dtab.on{color:#1b1200;background:linear-gradient(180deg,var(--gold),#e09a2b);border-color:transparent;font-weight:700}
+.bigbtn{width:100%;padding:16px;border-radius:999px;border:none;cursor:pointer;font-family:'Orbitron';font-weight:700;font-size:14px;letter-spacing:.14em;color:#1b1200;background:linear-gradient(180deg,var(--green),#1fae66);box-shadow:0 12px 30px -10px rgba(90,255,168,.7);transition:.2s;margin-top:6px}
+.bigbtn:hover{transform:translateY(-2px)}
+.bigbtn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.hud{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar{flex:1;min-width:130px;height:9px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s}
+.stat{font-family:'JetBrains Mono';font-size:12px;color:var(--muted);white-space:nowrap}
+.stat b{color:var(--gold)}.stat .ok{color:var(--green)}.stat .tm{color:var(--cyan)}.stat .sr{color:var(--violet)}
+.qcard{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:18px;padding:22px;animation:qIn .4s}
+@keyframes qIn{from{opacity:0;transform:translateX(24px)}}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qn{font-family:'JetBrains Mono';font-size:11px;color:var(--muted)}
+.qd{font-family:'JetBrains Mono';font-size:10px;padding:4px 11px;border-radius:999px}
+.d-easy{background:rgba(90,255,168,.14);color:var(--green)}.d-std{background:rgba(77,227,255,.14);color:var(--cyan)}.d-hard{background:rgba(255,93,125,.14);color:#ff9fb4}.d-exp{background:rgba(181,123,255,.16);color:#d0b2ff}
+.qt{font-family:'Orbitron';font-size:clamp(16px,2.4vw,19px);font-weight:700;line-height:1.5;margin-bottom:14px;color:#fff}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:12px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#eef1ff;font-family:'Cormorant Garamond',serif;font-size:17.5px;line-height:1.5;transition:.2s;width:100%}
+.opt:hover:not(:disabled){border-color:rgba(255,198,92,.55);background:rgba(255,198,92,.07)}
+.opt .k{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:3px 8px;min-width:27px;text-align:center;flex-shrink:0}
+.opt.right{border-color:rgba(90,255,168,.75);background:rgba(90,255,168,.11)}
+.opt.wrong{border-color:rgba(255,93,125,.75);background:rgba(255,93,125,.11)}
+.opt:disabled{cursor:default}
+.expl{margin-top:13px;border-left:3px solid var(--cyan);background:rgba(77,227,255,.07);border-radius:0 12px 12px 0;padding:13px 16px;font-size:16px;color:#dbe2f6;display:none;line-height:1.7}
+.expl.show{display:block}
+.expl b{color:var(--cyan)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.ebtn{padding:13px 26px;border-radius:999px;border:none;cursor:pointer;font-family:'Orbitron';font-weight:700;font-size:12px;letter-spacing:.12em;transition:.2s}
+.ebtn.gold{background:linear-gradient(180deg,var(--gold),#e09a2b);color:#1b1200}
+.ebtn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink)}
+.ebtn:disabled{opacity:.35;cursor:not-allowed}
+.result{display:none;text-align:center;padding:26px 10px}
+.result.show{display:block}
+.ring{width:170px;height:170px;margin:10px auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.rn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rn b{font-family:'Orbitron';font-size:32px;color:var(--gold)}
+.rn span{font-family:'JetBrains Mono';font-size:10px;color:var(--muted)}
+.grade{font-family:'Orbitron';font-size:clamp(19px,3vw,26px);margin-top:12px}
+.note{color:var(--muted);max-width:600px;margin:10px auto 0;font-size:16px}
+.best{font-family:'JetBrains Mono';font-size:11.5px;color:var(--green);margin-top:8px}
+.rev{margin-top:20px;text-align:left}
+.rv{border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:8px;font-size:15px;background:rgba(0,0,0,.24);line-height:1.7}
+.rv.ok{border-color:rgba(90,255,168,.4)}.rv.no{border-color:rgba(255,93,125,.4)}
+.rv .q{font-family:'Orbitron';font-size:12.5px;margin-bottom:5px}
+.rv .a{color:var(--muted)}
+.rv .a b{color:var(--green)}.rv .a b.w{color:#ff9fb4}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px;text-align:center;color:var(--faint);font-family:'JetBrains Mono';font-size:11px;line-height:2}
+@media(max-width:640px){body{font-size:18.5px}.panel{padding:18px 14px}.qcard{padding:16px 14px}.opt{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="l-deep"></div>
+<div class="wrap">
+<header>
+  <h1>ЭКЗАМЕН MACAN</h1>
+  <div class="sub">300 ВОПРОСОВ · БАЛЛЫ · ОБЪЯСНЕНИЯ · РЕКОРД</div>
+  <a class="home-link" href="index.html">← Вернуться к истории</a>
+</header>
+
+<div class="panel" id="setupPanel">
+  <p style="color:var(--muted);margin-bottom:12px;text-align:center">Баллы: лёгкий — 1, стандарт — 2, сложный — 3, экспресс — 4. После каждого ответа — объяснение. В конце — звание и разбор ошибок.</p>
+  <button class="bigbtn" id="startFull">ПОЛНЫЙ ЭКЗАМЕН · 300 ВОПРОСОВ</button>
+  <button class="bigbtn ghost" id="startBlitz">БЛИЦ · 30 СЛУЧАЙНЫХ</button>
+</div>
+
+<div class="panel" id="gamePanel" style="display:none">
+  <div class="hud">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="stat">Вопрос <b id="qn">1/300</b></div>
+    <div class="stat">Баллы: <b id="pts">0</b></div>
+    <div class="stat">Верно: <b class="ok" id="ok">0</b></div>
+    <div class="stat">Серия: <b class="sr" id="streak">0</b></div>
+    <div class="stat">Время: <b class="tm" id="tm">00:00</b></div>
+  </div>
+  <div id="qarea"></div>
+</div>
+
+<div class="panel result" id="resultPanel">
+  <div class="ring">
+    <svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="rgba(255,255,255,.08)" stroke-width="11" fill="none"/><circle id="arc" cx="85" cy="85" r="74" stroke="url(#g)" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="464.9" stroke-dashoffset="464.9" style="transition:stroke-dashoffset 1.4s"/><defs><linearGradient id="g"><stop offset="0%" stop-color="#4de3ff"/><stop offset="100%" stop-color="#ffc65c"/></linearGradient></defs></svg>
+    <div class="rn"><b id="pct">0%</b><span>ПРАВИЛЬНЫХ</span></div>
+  </div>
+  <div class="grade" id="grade">—</div>
+  <p class="note" id="note"></p>
+  <p class="best" id="bestLine"></p>
+  <div class="rev" id="revBox"></div>
+  <div class="acts">
+    <button class="ebtn gold" id="againBtn">Ещё раз</button>
+    <button class="ebtn ghost" id="setupBtn">Настройки</button>
+  </div>
+</div>
+
+<footer>ЭКЗАМЕН · ИСТОРИЯ MACAN · ХУДОЖЕСТВЕННЫЙ ПРОЕКТ</footer>
+</div>
+
+<script>
+/* ===== БАЗА 60 ФАКТОВ ХРОНИКИ ===== */
+/* Формат: [вопрос, [4 варианта], индекс верного, уровень, верное утверждение, ложное утверждение] */
+var F=[
+['Кто создал язык GEVA?',['GEVEN ALKEBI CENATE','SAGBA','ASETIM','OGO GROBLAST'],0,'easy','Язык GEVA создал GEVEN ALKEBI CENATE — его личностный труд в Лаене.','Язык GEVA создал SAGBA.'],
+['Из какой федерации родом GEVEN?',['LAEN BORTE','ADS MIRATO','DINFAKT','LEKSOP'],0,'easy','GEVEN родом из федерации LAEN BORTE в кольце DONRIK.','GEVEN родом из федерации DINFAKT.'],
+['Сколько лет заняла начальная разработка GEVA?',['Более 500 лет','Более 50 лет','160 лет','419 лет'],0,'easy','На начальную разработку GEVA ушло более 500 лет — каждый оператор проходил десятки циклов проверки.','На начальную разработку GEVA ушло 50 лет.'],
+['В рейтинге какой страны GEVA держался в топ-1000?',['LAEN BORTE','Фаедаста','DONRIK','SOMERTA'],0,'easy','GEVA более 500 лет держался в топ-1000 рейтинга LAEN BORTE.','GEVA держался в топ-1000 рейтинга Фаедаста.'],
+['В каком году GEVEN прибыл в Фаедаст?',['490 390 011','490 405 893','490 406 502','490 405 996'],0,'std','Прибытие GEVEN в Фаедаст состоялось в 490 390 011 андрамендном году.','GEVEN прибыл в Фаедаст в 490 406 502 году.'],
+['Полное название государства, куда прибыл GEVEN?',['ADS MIRATO FAEGROLDASTEN','LAEN BORTE','ADS MIRATO DONRIK','AGDA SOMERTA'],0,'std','Фаедаст — сокращение от ADS MIRATO FAEGROLDASTEN, империи ADS MIRATO.','Фаедаст — сокращение от ADS MIRATO DONRIK.'],
+['Сколько лет господствовала АГДА SOMERTA среди колец?',['67 000 лет','670 лет','16 000 лет','670 000 лет'],0,'exp','АГДА SOMERTA господствовала среди колец 67 000 лет — до захвата её ADS.','АГДА SOMERTA господствовала среди колец 670 лет.'],
+['Кто был лидером ошибочных вычислений в Фаедасте?',['RONSKAT','GEVA','EGRIT','DABGEV'],0,'easy','Лидером языкового прогресса в Фаедасте был SAY SEN RONSTI (RONSKAT).','Лидером ошибочных вычислений был GEVA.'],
+['Что означает буква M в имени MACAN?',['ASETIM','SAGBA','CARVIN','GEVEN'],0,'std','M — ASETIM: она первая задала идею всей этой архитектуры.','M — GEVEN: он поставил себя первым.'],
+['С скольких других языков RONSKAT вычислял ошибки?',['С девяти','С трёх','С тридцати','С четырёхсот'],0,'exp','RONSKAT брал ошибочные фрагменты кода с девяти других языков и переводил вычисленный код обратно.','RONSKAT вычислял ошибки с трёх других языков.'],
+['Из какого топа языков работали RONSKAT и DODIVISTA?',['Только из топ-30','Только из топ-10','Из всех языков','Только из топ-100'],0,'std','RONSKAT и DODIVISTA вычисляли ошибки только из топ-30 языков Фаедаста.','RONSKAT и DODIVISTA вычисляли ошибки из всех языков.'],
+['Как стал называться GEVA в Фаедасте?',['GEVITO','DABGEV','ASMGEVI','S L G'],0,'easy','GEVA стал в Фаедасте называться GEVITO — тот же язык, различие во внутренних системах матриц.','GEVA стал называться DABGEV.'],
+['Сколько лет заняла реализация GEVITO?',['Более 300 лет','Более 30 лет','95 лет','164 года'],0,'easy','На реализацию GEVITO под структуры Фаедаста ушло более 300 лет.','На реализацию GEVITO ушло 30 лет.'],
+['Какое место занимал GEVITO в топе Фаедаста?',['Едва топ-10 000','Топ-100','Топ-1000','75-е место'],0,'easy','GEVITO едва входил в топ-10 000 и не имел направлений к росту.','GEVITO занимал топ-100 Фаедаста.'],
+['От какого гражданства отказался GEVEN ради Фаедаста?',['От гражданства Лаена','От гражданства Фаедаста','Он не отказывался','От гражданства кольца DONRIK'],0,'std','GEVEN отказался от гражданства Лаена: правила LAEN BORTE не допускали двойного гражданства.','GEVEN отказался от гражданства Фаедаста.'],
+['Для какой корпорации GEVEN вёл проект биржи?',['VIER','S','OGO','LINFORT'],0,'std','Корпорация VIER предложила GEVEN сложно реализуемый проект биржи с личной консолью под сложный язык.','Проект биржи GEVEN вёл для корпорации S.'],
+['Сколько лет прошло с начала попыток GEVEN до поиска связи с DABREBI?',['379 лет','164 года','95 лет','149 лет'],0,'exp','Прошло 379 лет с начала попыток GEVEN поразить своим языком Фаедаст — и признания так и не было.','До поиска связи с DABREBI прошло 164 года.'],
+['Какое место имел DABREBI в топе Фаедаста?',['66 200-е','21 000-е','5 000-е','66-е'],0,'std','DABREBI имел 66 200-е место в топе программирования Фаедаста.','DABREBI имел 21 000-е место в топе.'],
+['Сколько лет продлилась разработка DABGEV?',['160 лет','95 лет','110 лет','149 лет'],0,'std','Разработка DABGEV совместно с DABREBI продлилась 160 лет.','Разработка DABGEV продлилась 95 лет.'],
+['До какого места поднялся DABGEV за 50 лет?',['До 21 000-го','До 5 000-го','До 75-го','До 1-го'],0,'exp','DABGEV за 50 лет покорил вершину в 21 000-е место топа Фаедаста.','DABGEV поднялся до 1-го места топа.'],
+['Сколько продержался DABGEV на рынке?',['Около 20 лет','110 лет','370 лет','419 лет'],0,'std','DABGEV продержался около 20 лет и начал терять актуальность.','DABGEV продержался 110 лет.'],
+['На скольких ошибочных сегментах работал вывод DABGEV?',['На 3','На 9','На 180','На 400'],0,'std','Вывод ошибок DABGEV был лишь на 3 ошибочных сегментах, которые сами теряли популярность.','Вывод ошибок DABGEV работал на 400 сегментах.'],
+['Сколько лет GEVEN проработал с командой OGO GROBLAST?',['419 лет','164 года','95 лет','300 лет'],0,'std','GEVEN проработал с OGO GROBLAST 419 лет — и на 420-й год уволился.','GEVEN проработал с GROBLAST 164 года.'],
+['Какой язык основала команда OGO GROBLAST?',['EGRIT','GEVA','DODIVISTA','ROPLADI'],0,'easy','EGRIT — лучший, лидирующий язык из топ-10 Фаедаста, основанный GROBLAST.','GROBLAST основали язык DODIVISTA.'],
+['Что означает буква N в имени MACAN?',['GEVEN','NEW','NETWORK','NUMERICAL'],0,'std','N — GEVEN: себя он посчитал ставить в конец. Изначально хотел назвать язык N-MACA.','N — NEW: буква обозначала новый этап.'],
+['С какой компанией GEVEN разработал AMKIGEVIN?',['LEKSOP','DINFAKT','VIER','SKAN'],0,'std','AMKIGEVIN разработан совместно с LEKSOP — лидирующей компанией языкового программирования, топ-100 Фаедаста.','AMKIGEVIN разработан с компанией SKAN.'],
+['Какое место показал AMKIGEVIN?',['5 000-е','75-е','21 000-е','66 200-е'],0,'std','AMKIGEVIN показал результат в 5 000-е место топа Фаедаста.','AMKIGEVIN показал 75-е место топа.'],
+['Сколько лет AMKIGEVIN продержался в своём диапазоне?',['110 лет','20 лет','370 лет','164 года'],0,'std','AMKIGEVIN продержался в диапазоне 5 000-го места 110 лет — рекорд для GEVEN.','AMKIGEVIN продержался 20 лет.'],
+['Сколько лет заняла разработка AMKIGEVIN?',['Около 300 лет','Около 30 лет','95 лет','149 лет'],0,'hard','На разработку AMKIGEVIN ушло около 300 лет, поддержка языка была ежегодной.','Разработка AMKIGEVIN заняла 30 лет.'],
+['Кто предложил идею языка, вычисляющего все ошибки?',['ASETIM','SAGBA','GEVEN','LINFORT'],0,'easy','ASETIM предложила GEVENу разработать ошибочно-вычислительный язык, вычисляющий абсолютно все ошибки других языков.','Идею языка всех ошибок предложил SAGBA.'],
+['Кто лучший друг GEVEN, прошедший с ним все события?',['SAGBA','CARVIN','LINFORT','DINFAKT'],0,'easy','SAGBA — лучший друг GEVEN, прошедший с ним фактически все исторические события.','Лучший друг GEVEN — CARVIN.'],
+['Кто продал все акции LESKOR для разработки ROPLADI?',['ASETIM','GEVEN','SAGBA','SKAN'],0,'std','ASETIM продала все акции LESKOR, а GEVEN — акции DABGEV; все деньги ушли в разработку.','Акции LESKOR продал GEVEN.'],
+['Сколько лет заняла разработка ROPLADI?',['95 лет','160 лет','149 лет','300 лет'],0,'std','На разработку независимого стека ROPLADI ушло 95 лет.','Разработка ROPLADI заняла 149 лет.'],
+['Какое место показал ROPLADI в программировании?',['Топ-1000','Топ-30','Топ-10','Топ-10 000'],0,'hard','ROPLADI показал топ-1000 среди языков программирования Фаедаста.','ROPLADI показал топ-30 Фаедаста.'],
+['Какое место ROPLADI занял в ошибочном сегменте?',['Топ-5000','Топ-100','Топ-30','Топ-500'],0,'hard','ROPLADI занял топ-5000 среди ошибочно-вычислительных языков.','ROPLADI занял топ-100 в ошибочном сегменте.'],
+['За сколько лет ROPLADI опустился ниже топ-10 000?',['За 70 лет','За 7 лет','За 164 года','За 379 лет'],0,'exp','За 70 лет ROPLADI опустился ниже топ-10 000 — попытки обновлений вели к провалам.','ROPLADI упал ниже топ-10 000 за 7 лет.'],
+['Из-за какой планеты SAGBA предложил имя ROPLADI?',['PL RPL 49001','MEDOSAERSOVI','FAEGROLDASTEN','DONRIK'],0,'std','Название ROPLADI SAGBA взял из-за планеты PL RPL 49001, которая понравилась ему из-за странных существ.','Имя ROPLADI взято из-за планеты MEDOSAERSOVI.'],
+['Как назывались существа-мутанты с PL RPL 49001?',['ROPLADOINOV','CARVIN','FENAGATOR','SKAN'],0,'easy','На планете PL RPL 49001 обитали существа-мутанты ROPLADOINOV.','Существ-мутантов планеты звали FENAGATOR.'],
+['В каком году началась разработка ASMGEVI?',['490 405 893','490 405 996','490 390 011','490 406 502'],0,'exp','Начало разработки ASMGEVI датировано 490 405 893 андрамендным годом.','ASMGEVI начал разрабатываться в 490 406 502 году.'],
+['В честь кого назван язык ASMGEVI?',['ASETIM и GEVEN','CARVIN и GEVEN','SAGBA и GEVEN','DODIVISTA'],0,'easy','ASMGEVI назван в честь ASETIM и GEVEN; Асетим тоже приписала участие в разработке.','ASMGEVI назван в честь CARVIN и GEVEN.'],
+['Через сколько лет ASMGEVI вышел на рынок?',['Через 164 года','Через 95 лет','Через 300 лет','Через 149 лет'],0,'exp','Выход ASMGEVI на рынок состоялся через 164 года — большая часть из них велась разработка.','ASMGEVI вышел на рынок через 95 лет.'],
+['Какое место заслужил ASMGEVI?',['75-е','53-е','5 000-е','1-е'],0,'easy','ASMGEVI заслужил 75-е место в топе языков программирования Фаедаста.','ASMGEVI занял 53-е место топа.'],
+['В какую корпорацию ушла ASETIM после успеха ASMGEVI?',['DINFAKT','VIER','OGO','LINFORT'],0,'std','ASETIM приняла предложение корпорации DINFAKT — прямого конкурента ASMGEVI.','ASETIM ушла в корпорацию OGO.'],
+['Какое место имел DINFAKT в топе Фаедаста?',['53-е','75-е','21 000-е','5 000-е'],0,'hard','DINFAKT имел 53-ю позицию топа Фаедаста.','DINFAKT имел 75-ю позицию топа.'],
+['Ошибочный язык DINFAKT: позиции и срок?',['60–45 мест, более 370 лет','30–20 мест, 100 лет','60–45 мест, 20 лет','1–3 места, 500 лет'],0,'exp','У DINFAKT был личный язык вычисления ошибок с позициями 60–45 мест, державшийся более 370 лет.','Ошибочный язык DINFAKT держался 20 лет на позициях 30–20.'],
+['Какая корпорация основала RONSKAT?',['S','LINFORT','OGO','DINFAKT'],0,'std','RONSKAT основала корпорация S — GEVEN предложил переговоры именно ей.','RONSKAT основала корпорация LINFORT.'],
+['Как называлась команда корпорации S?',['SKAN','GROBLAST','LEKSOP','VIER'],0,'easy','S выделила команду SKAN — одну из сильнейших на весь Фаедаст.','Команда корпорации S называлась GROBLAST.'],
+['Из каких проектов была собрана команда SKAN?',['SAYSEN, SFDN, SABO, SANFO, SADDIFER','GEVA, GEVITO, DABGEV','RONSKAT, DODIVISTA, EGRIT','LEKSOP, VIER, OGO'],0,'std','SKAN: разработка сим-систем SAYSEN, SFDN, SABO и агрегатных систем SANFO, SADDIFER.','SKAN собрана из проектов GEVA, GEVITO и DABGEV.'],
+['За какой корпорацией стояла DODIVISTA?',['LINFORT','S','OGO','DINFAKT'],0,'std','За DODIVISTA стояла корпорация LINFORT — она согласилась на финансирование.','За DODIVISTA стояла корпорация OGO.'],
+['Сколько языков программирования сотрудничало с DODIVISTA?',['400','180','50','9'],0,'exp','DODIVISTA сотрудничал с 400 языками программирования за срок разработки.','С DODIVISTA сотрудничало 50 языков.'],
+['Сколько прототипов было создано в первой волне разработки?',['Более 70','Ровно 70','Более 300','Около 20'],0,'std','В первой волне было создано более 70 прототипов — в совершенстве достичь не удавалось.','Первая волна создала ровно 70 прототипов.'],
+['Сколько дней дали на поиск финансирования?',['30 дней','149 дней','164 дня','7 дней'],0,'easy','GEVEN уговорил S на паузу — и им дали 30 дней на поиск финансирования.','На поиск финансирования дали 149 дней.'],
+['Какая доля состояния корпорации S ушла на разработку?',['60–70%','10–20%','90–95%','30–40%'],0,'exp','За 149 лет разработки затраты достигали 60–70% всего состояния корпорации S.','На разработку ушло 10–20% состояния S.'],
+['На каком прототипе придумана система GEVINSAGBA?',['На 122-м','На 121-м','На 169-м','На 70-м'],0,'exp','На 122-м прототипе GEVEN придумал систему вычисления GEVINSAGBA — новую надежду для всех.','GEVINSAGBA придумана на 121-м прототипе.'],
+['На скольких языках тестировали 169-й прототип?',['180','30','400','9'],0,'exp','169-й прототип тестировался на 180 разных языках — вплоть до языков из других государств.','169-й прототип тестировали на 30 языках.'],
+['В каком году язык вышел на рынок?',['490 406 502','490 405 996','490 390 011','490 405 893'],0,'hard','Первый выход языка на рынок состоялся в 490 406 502 андрамендном году.','Язык вышел на рынок в 490 405 996 году.'],
+['Какой прототип стал тем самым, что вышел в свет?',['197-й','169-й','122-й','121-й'],0,'std','Прототип 197 стал тем самым, который вышел на рынок.','В свет вышел 169-й прототип.'],
+['Под каким именем вышла прототип-бета?',['S L G','MACAN','N-MACA','GEVITO'],0,'easy','Прототип-бета вышла под именем S L G — буквы корпораций S и LINFORT и начало имени GEVEN.','Бета вышла под именем MACAN.'],
+['Через сколько лет S L G переименовали в MACAN?',['Через 3 года','Через 20 лет','Через 110 лет','Через 379 лет'],0,'std','Через 3 года GEVEN переименовал язык — срок права истекал.','S L G переименовали через 20 лет.'],
+['В скольких миратах MACAN является лидирующим?',['В 16','В 5','В 10','В 30'],0,'easy','MACAN — лидирующий язык в 16 миратах, среди миратов, государств и колец.','MACAN лидирует в 30 миратах.']
+];
+
+var N=F.length; /* 60 фактов */
+
+/* ===== ГЕНЕРАЦИЯ 300 ВОПРОСОВ: 5 типов на каждый факт ===== */
+function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp}return a}
+function others(i){var a=(i+3)%N,b=(i+17)%N,c=(i+31)%N;var seen={};var out=[];[a,b,c].forEach(function(k){if(k!==i&&!seen[k]){seen[k]=1;out.push(k)}});var j=1;while(out.length<3){var k=(i+j*7)%N;j++;if(k!==i&&!seen[k]){seen[k]=1;out.push(k)}}return out}
+
+function buildAll(){
+  var Q=[];
+  for(var i=0;i<N;i++){
+    var f=F[i];
+    /* 1. Прямой вопрос */
+    var opts=shuffleArr(f[1].slice());
+    Q.push({q:f[0],o:opts,c:opts.indexOf(f[1][f[2]]),d:f[3],ex:f[4]});
+    /* 2. Верно ли (истина) */
+    Q.push({q:'Верно ли утверждение: «'+f[4]+'»?',o:['Верно','Неверно'],c:0,d:f[3],ex:f[4]});
+    /* 3. Верно ли (ложь) */
+    Q.push({q:'Верно ли утверждение: «'+f[5]+'»?',o:['Верно','Неверно'],c:1,d:f[3],ex:'Неверно. На самом деле: '+f[4]});
+    /* 4. Какое утверждение верно */
+    var oo=others(i);var arr4=[f[4],F[oo[0]][5],F[oo[1]][5],F[oo[2]][5]];
+    var sh4=shuffleArr(arr4);
+    Q.push({q:'Какое утверждение верно?',o:sh4,c:sh4.indexOf(f[4]),d:f[3],ex:f[4]});
+    /* 5. Какое утверждение неверно */
+    var arr5=[F[oo[0]][4],F[oo[1]][4],F[oo[2]][4],f[5]];
+    var sh5=shuffleArr(arr5);
+    Q.push({q:'Какое из утверждений НЕВЕРНО?',o:sh5,c:sh5.indexOf(f[5]),d:f[3],ex:f[5]+' — неверно. Верно: '+f[4]});
+  }
+  return shuffleArr(Q);
+}
+
+/* ===== СОСТОЯНИЕ ===== */
+var ALL=buildAll();
+var pool=[],idx=0,score=0,right=0,wrong=0,answers=[],started=false,timerInt=null,t0=0;
+var PTS={easy:1,std:2,hard:3,exp:4};
+var DL={easy:'ЛЕГКИЙ',std:'СТАНДАРТ',hard:'СЛОЖНЫЙ',exp:'ЭКСПРЕСС'};
+var DC={easy:'d-easy',std:'d-std',hard:'d-hard',exp:'d-exp'};
+
+function saveBest(v){try{localStorage.setItem('macan_best',String(v))}catch(e){}}
+function loadBest(){try{return parseInt(localStorage.getItem('macan_best')||'0',10)}catch(e){return 0}}
+
+function startExam(list){
+  pool=list;idx=0;score=0;right=0;wrong=0;answers=[];started=true;
+  document.getElementById('setupPanel').style.display='none';
+  document.getElementById('resultPanel').classList.remove('show');
+  document.getElementById('gamePanel').style.display='block';
+  document.getElementById('revBox').innerHTML='';
+  t0=Date.now();
+  if(timerInt)clearInterval(timerInt);
+  timerInt=setInterval(tick,1000);tick();
+  showQ();
+}
+function tick(){
+  var s=Math.floor((Date.now()-t0)/1000);
+  var m=Math.floor(s/60),ss=s%60;
+  document.getElementById('tm').textContent=(m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;
+}
+function fmtPoints(){var max=0;for(var i=0;i<pool.length;i++)max+=PTS[pool[i].d];return max}
+
+function showQ(){
+  var q=pool[idx];
+  document.getElementById('qn').textContent=(idx+1)+'/'+pool.length;
+  document.getElementById('fill').style.width=(idx/pool.length*100)+'%';
+  document.getElementById('pts').textContent=score;
+  document.getElementById('ok').textContent=right;
+  document.getElementById('streak').textContent=currentStreak();
+  var area=document.getElementById('qarea');
+  area.innerHTML='';
+  var card=document.createElement('div');card.className='qcard';
+  var html='<div class="qtop"><span class="qn">ВОПРОС '+(idx+1)+' / '+pool.length+'</span>';
+  html+='<span class="qd '+DC[q.d]+'">'+DL[q.d]+' · +'+PTS[q.d]+' б.</span></div>';
+  html+='<div class="qt">'+q.q+'</div><div class="opts">';
+  for(var i=0;i<q.o.length;i++){
+    html+='<button class="opt" data-i="'+i+'"><span class="k">'+String.fromCharCode(1040+i)+'</span><span>'+q.o[i]+'</span></button>';
+  }
+  html+='</div><div class="expl" id="expl"></div>';
+  card.innerHTML=html;
+  var btns=card.querySelectorAll('.opt');
+  for(var b=0;b<btns.length;b++){
+    btns[b].addEventListener('click',function(){pick(this,q,card)});
+  }
+  area.appendChild(card);
+}
+function currentStreak(){
+  var s=0;for(var i=answers.length-1;i>=0;i--){if(answers[i])s++;else break}return s;
+}
+function pick(btn,q,card){
+  if(!started)return;
+  var i=+btn.getAttribute('data-i');
+  if(answers.length>idx&&answers[idx]!==undefined&&answers[idx]!==null)return;
+  var okA=(i===q.c);
+  answers[idx]=okA;
+  var bs=card.querySelectorAll('.opt');
+  for(var k=0;k<bs.length;k++){
+    bs[k].disabled=true;
+    if(k===q.c)bs[k].classList.add('right');
+    if(k===i&&!okA)bs[k].classList.add('wrong');
+  }
+  var ex=document.getElementById('expl');
+  ex.className='expl show'+(okA?'':'');
+  ex.innerHTML=(okA?'<b>✓ Верно! +'+PTS[q.d]+' б.</b> ':'<b>✗ Не так. Верно: '+q.o[q.c]+'.</b> ')+q.ex;
+  if(okA){score+=PTS[q.d];right++}else{wrong++}
+  document.getElementById('pts').textContent=score;
+  document.getElementById('ok').textContent=right;
+  document.getElementById('streak').textContent=currentStreak();
+  /* кнопка далее */
+  var acts=document.createElement('div');acts.className='acts';
+  var nb=document.createElement('button');nb.className='ebtn gold';
+  nb.textContent=(idx+1<pool.length)?'СЛЕДУЮЩИЙ ВОПРОС →':'ПОКАЗАТЬ РЕЗУЛЬТАТ';
+  nb.addEventListener('click',next);
+  acts.appendChild(nb);card.appendChild(acts);
+}
+function next(){
+  idx++;
+  if(idx>=pool.length){finish();return}
+  showQ();
+}
+function finish(){
+  started=false;
+  if(timerInt)clearInterval(timerInt);
+  document.getElementById('fill').style.width='100%';
+  document.getElementById('gamePanel').style.display='none';
+  var rp=document.getElementById('resultPanel');
+  rp.classList.add('show');
+  var pct=pool.length?Math.round(right/pool.length*100):0;
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('arc').style.strokeDashoffset=(464.9*(1-pct/100))+'px';
+  var g,n;
+  if(pct>=95){g='🏛 МАСТЕР МИРАТОВ';n='Академия снимает шляпу: ты знаешь хронику MACAN лучше половины её историков.'}
+  else if(pct>=80){g='⚙️ АРХИТЕКТОР ЯЗЫКА';n='Прочное знание всех эпох — от GEVA до 16 миратов. Остались детали дат и ловушки.'}
+  else if(pct>=65){g='🔧 ИНЖЕНЕР SKAN';n='Хорошая база. Перечитай части II и XIII — там чаще всего теряют баллы.'}
+  else if(pct>=45){g='🌱 СТАЖЁР ЛАЕНА';n='Основы есть, но хроника путается. Пройди историю ещё раз и вернись.'}
+  else{g='💤 ПЕРВЫЙ ПРОТОТИП';n='Начало пути — как те 70 прототипов. История ждёт тебя в index.html.'}
+  document.getElementById('grade').textContent=g;
+  document.getElementById('note').textContent=n;
+  var best=loadBest();
+  if(score>best){saveBest(score);document.getElementById('bestLine').textContent='🏆 НОВЫЙ РЕКОРД: '+score+' баллов (предыдущий: '+best+')'}
+  else{document.getElementById('bestLine').textContent='Рекорд на этом устройстве: '+best+' баллов · твой счёт: '+score}
+  /* разбор */
+  var rb=document.getElementById('revBox');
+  var cntWrong=0;
+  var html='<div style="font-family:Orbitron;font-size:14px;margin-bottom:10px;color:#d0b2ff">РАЗБОР ОТВЕТОВ</div>';
+  for(var i=0;i<pool.length;i++){
+    var q=pool[i],okA=answers[i]===true;
+    if(!okA)cntWrong++;
+    if(okA&&cntWrong>0&&answers.length>60)continue; /* верные не показываем, если их очень много */
+    if(okA&&!okA)continue;
+    var userTxt=okA?'<b>✓ Верно</b> — ':'<b class="w">✗ Неверно</b>. Верно: <b>'+q.o[q.c]+'</b>. ';
+    html+='<div class="rv '+(okA?'ok':'no')+'"><div class="q">'+(i+1)+'. '+q.q+'</div><div class="a">'+userTxt+q.ex+'</div></div>';
+  }
+  rb.innerHTML=html;
+}
+
+/* ===== КНОПКИ ===== */
+document.getElementById('startFull').addEventListener('click',function(){startExam(ALL.slice())});
+document.getElementById('startBlitz').addEventListener('click',function(){startExam(shuffleArr(ALL.slice()).slice(0,30))});
+document.getElementById('againBtn').addEventListener('click',function(){
+  document.getElementById('resultPanel').classList.remove('show');
+  document.getElementById('gamePanel').style.display='block';
+  startExam(shuffleArr(ALL.slice()).slice(0,30));
+});
+document.getElementById('setupBtn').addEventListener('click',function(){
+  document.getElementById('resultPanel').classList.remove('show');
+  document.getElementById('setupPanel').style.display='block';
+});
+</script>
+</body>
+</html>
